@@ -3,13 +3,15 @@ import io
 import random
 import threading
 import asyncio
+import os
 import edge_tts
-import sounddevice as sd
-import soundfile as sf
-from PIL import Image, ImageTk
-import tkinter as tk
-from tkinter.scrolledtext import ScrolledText
-import re
+import pygame
+​VOICE = "en-IN-NeerjaNeural"
+​OUTPUT_FILE = "response.mp3"
+​async def generate_speech(text: str, output_file: str = OUTPUT_FILE):
+communicate = edge_tts.Communicate(text, VOICE)
+await communicate.save(output_file)
+
 
 def normalize_punctuation(text: str) -> str:
     text = re.sub(r'\.\s+', ', ', text) #period
